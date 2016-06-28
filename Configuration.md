@@ -23,4 +23,27 @@ use Kunnu\Dropbox\Dropbox;
 $dropbox = new Dropbox($app);
 ```
 
-[Advanced Configuration](configuration/Dropbox.md)
+[**Advanced Configuration**](Advanced-Configuration)
+
+Quickstart
+==========
+The usage is quite simple. The **Dropbox** service class houses all the methods (most of them, for now) needed to interact with the Dropbox API.
+
+```php
+use Kunnu\Dropbox\Dropbox;
+use Kunnu\Dropbox\DropboxApp;
+
+//Configure Dropbox Application
+$app = new DropboxApp("client_id", "client_secret", "access_token");
+
+//Configure Dropbox service
+$dropbox = new Dropbox($app);
+
+//Get File Metadata
+$fileMetadata = $dropbox->getMetadata("/helloworld.txt");
+
+//File Name
+$fileMetadata->getName();
+```
+
+[**Detailed Usage Guide**](usage/Usage.md)
