@@ -5,3 +5,8 @@ Detailed Usage Guide
 Mostly, all the requests made to the Dropbox API require an access token. We can obtain a user access token by using the [DropboxAuthHelper](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php) class.
 
 [**Authentication and Authorization**](Authentication-and-Authorization)
+
+### Working with Files
+Once you have instantiated the [`Dropbox`](../blob/master/src/Dropbox/Dropbox.php) service and obtained an access token, all the [file operations](https://www.dropbox.com/developers/documentation/http/documentation#files) can be easily accessed.
+
+[**Working with files**](Working-with-files)
