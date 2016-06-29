@@ -93,3 +93,20 @@ if ($listFolderContents->hasMoreItems()) {
 ```
 
 The [`listFolderContinue()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model, same as the `listFolder` method.
+
+### List Folder Latest Cursor
+Get a cursor for the folder's state.
+
+**Example**
+```php
+//Fetch the latest cursor
+$cursor = $dropbox-listFolderLatestCursor("/Public");
+
+//Use this cursor to check if any files/folders where modified
+//post this cursor was obtained
+$modifiedItems = $dropbox->listFolderContinue($cursor)->getItems();
+```
+
+The [`listFolderLatestCursor()`](../blob/master/src/Dropbox/Dropbox.php#L408) method will return a `cursor`.
+
+Using this `cursor` with the [`listFolderContinue()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model, with the files/folders that have been modified since the `cursor` was obtained with `listFolderLatestCursor` method.
