@@ -69,3 +69,4 @@ if (isset($_GET['code']) && isset($_GET['state'])) {
 }
 ?>
 ```
+[**<< Detailed Usage Guide**](usage/Usage)

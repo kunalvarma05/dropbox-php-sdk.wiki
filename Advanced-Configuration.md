@@ -85,3 +85,5 @@ $config = [
 'persistent_data_store' => $persistentDataStore,
 ];
 ```
+
+[**<< Configuration**](Configuration)
