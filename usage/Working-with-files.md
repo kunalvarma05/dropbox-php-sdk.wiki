@@ -110,3 +110,26 @@ $modifiedItems = $dropbox->listFolderContinue($cursor)->getItems();
 The [`listFolderLatestCursor()`](../blob/master/src/Dropbox/Dropbox.php#L408) method will return a `cursor`.
 
 Using this `cursor` with the [`listFolderContinue()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model, with the files/folders that have been modified since the `cursor` was obtained with `listFolderLatestCursor` method.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-get_latest_cursor
+
+### List Revisions
+Get Revisions of a File
+
+**Example**
+```php
+$revisions = $dropbox->listRevisions("/hello-world.txt", ["limit" => 3]);
+
+//All Revisions
+$revisions->all();
+
+//First Revision
+$revisions->first();
+
+//Last Revision
+$revisions->last();
+```
+
+The [`listRevisions()`](../blob/master/src/Dropbox/Dropbox.php#L445) method will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_revisions
