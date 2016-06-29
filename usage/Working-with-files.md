@@ -133,3 +133,48 @@ $revisions->last();
 The [`listRevisions()`](../blob/master/src/Dropbox/Dropbox.php#L445) method will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_revisions
+
+### Search
+Search a folder for files/folders.
+
+**Example**
+```php
+$searchQuery = "hello world";
+$searchResults = $dropbox->search("/", $searchQuery, ['start' => 0, 'max_results' => 5]);
+
+//Fetch Items
+$items = $searchResults->getItems();
+
+//Fetch Cusrsor for calling search() with the `start` parameter/option for pagination
+$startCursor = $searchResults->getCursor();
+
+//If more items are available
+if ($searchResults->hasMoreItems()) {
+    //Pagination
+    $moreSearchResults = $dropbox->search("/", $searchQuery, ['start' => $startCursor, 'max_results' => 5]);
+}
+```
+
+The [`search()`](../blob/master/src/Dropbox/Dropbox.php#L481) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model.
+
+
+```php
+$searchQuery = "hello world";
+$searchResults = $dropbox->search("/", $searchQuery, ['start' => 0, 'max_results' => 5]);
+
+//Fetch Items (Returns an instance of ModelCollection)
+$items = $searchResults->getItems();
+
+//All Items
+$items->all();
+
+//First Item
+$items->first();
+
+//Last Item
+$items->last();
+```
+
+Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `MetadataCollection` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-search
