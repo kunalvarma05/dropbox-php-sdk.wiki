@@ -47,7 +47,7 @@ $cursor = $listFolderContents->getCursor();
 $hasMoreItems = $listFolderContents->hasMoreItems();
 ```
 
-The [`listFolder()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model.
+The [`listFolder()`](../blob/master/src/Dropbox/Dropbox.php#L361) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model.
 
 
 ```php
@@ -69,3 +69,27 @@ $items->last();
 Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `MetadataCollection` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder
+
+### List Folder Continue
+Paginate through all files and retrieve updates to the folder, using the cursor retrieved from listFolder or listFolderContinue.
+
+**Example**
+```php
+$listFolderContents = $dropbox->listFolder("/");
+
+//Process listFolder Items
+...
+
+//If more items are available
+if ($listFolderContents->hasMoreItems()) {
+    //Fetch Cusrsor for listFolderContinue()
+    $cursor = $listFolderContents->getCursor();
+
+    //Paginate through the remaining items
+    $listFolderContinue = $dropbox->listFolderContinue($cursor);
+
+    $remainingItems = $listFolderContinue->getItems();
+}
+```
+
+The [`listFolderContinue()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model, same as the `listFolder` method.
