@@ -6,4 +6,4 @@ Table of Contents
 
 ## Usage
 - [Detailed Usage Guide](usage/Usage)
-- [**Authentication and Authorization**](usage/Authentication-and-Authorization)
+- [Authentication and Authorization](usage/Authentication-and-Authorization)
