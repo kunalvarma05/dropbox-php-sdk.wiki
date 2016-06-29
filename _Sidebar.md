@@ -5,5 +5,5 @@ Table of Contents
 - [Advanced Configuration](Advanced-Configuration)
 
 ## Usage
-- [Detailed Usage Guide](usage/Usage)
-- [Authentication and Authorization](usage/Authentication-and-Authorization)
+- [Detailed Usage Guide](Usage)
+- [Authentication and Authorization](Authentication-and-Authorization)

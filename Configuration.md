@@ -46,4 +46,4 @@ $fileMetadata = $dropbox->getMetadata("/helloworld.txt");
 $fileMetadata->getName();
 ```
 
-[**Detailed Usage Guide**](usage/Usage)
+[**Detailed Usage Guide**](Usage)

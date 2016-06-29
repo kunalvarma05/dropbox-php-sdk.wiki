@@ -77,4 +77,4 @@ To revoke an access token, simply call the [`revokeAccessToken()`](../blob/maste
 ```php
 $authHelper->revokeAccessToken();
 ```
-[**<< Detailed Usage Guide**](usage/Usage)
+[**<< Detailed Usage Guide**](Usage)
