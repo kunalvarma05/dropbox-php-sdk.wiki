@@ -69,4 +69,12 @@ if (isset($_GET['code']) && isset($_GET['state'])) {
 }
 ?>
 ```
+
+To revoke an access token, simply call the [`revokeAccessToken()`](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php#L217) method.
+
+> Note: The access token must already be set before call the `revokeAccessToken` method.
+
+```php
+$authHelper->revokeAccessToken();
+```
 [**<< Detailed Usage Guide**](usage/Usage)
