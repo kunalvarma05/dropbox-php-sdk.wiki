@@ -29,3 +29,43 @@ $file->getSize();
 The [`getMetadata()`](../blob/master/src/Dropbox/Dropbox.php#L334) method will return an instance of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) model.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_metadata
+
+### List Folder Contents
+Get the contents of a Folder.
+
+**Example**
+```php
+$listFolderContents = $dropbox->listFolder("/");
+
+//Fetch Items
+$items = $listFolderContents->getItems();
+
+//Fetch Cusrsor for listFolderContinue()
+$cursor = $listFolderContents->getCursor();
+
+//If more items are available
+$hasMoreItems = $listFolderContents->hasMoreItems();
+```
+
+The [`listFolder()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model.
+
+
+```php
+$listFolderContents = $dropbox->listFolder("/");
+
+//Fetch Items (Returns an instance of ModelCollection)
+$items = $listFolderContents->getItems();
+
+//All Items
+$items->all();
+
+//First Item
+$items->first();
+
+//Last Item
+$items->last();
+```
+
+Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `MetadataCollection` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder
