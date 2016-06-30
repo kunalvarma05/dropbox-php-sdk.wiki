@@ -22,6 +22,8 @@ $file->getName();
 
 The [`upload()`](../blob/master/src/Dropbox/Dropbox.php#L773) method will return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the uploaded file.
 
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-upload
+
 ### Simple File Upload
 Upload a File to Dropbox in a single request.
 
@@ -35,20 +37,28 @@ $file->getName();
 
 The [`simpleUpload()`](../blob/master/src/Dropbox/Dropbox.php#L799) method will return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the uploaded file.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-upload
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-upload
 
 ### Chunked File Upload
 Upload a File to Dropbox in chunks.
 
 **Example**
 ```php
-$file = $dropbox->uploadChunked($dropboxFile, "/My-Hello-World.txt");
+//File size (bytes)
+$fileSize = 400000000;
+
+//Chunk Size
+$chunkSize = $filSize / 4;
+
+$file = $dropbox->uploadChunked($dropboxFile, "/game-of-thrones-fan-trailer.mp4", $filesize, $chunkSize, ['autorename' => true]);
 
 //Uploaded File
 $file->getName();
 ```
 
 The [`uploadChunked()`](../blob/master/src/Dropbox/Dropbox.php#L952) method will return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the uploaded file.
+
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-upload
 
 ### Upload File by URL
 
@@ -58,12 +68,11 @@ Save a specified URL into a file in user's Dropbox.
 **Example**
 ```php
 $asyncJobID = $dropbox->saveUrl("/my-logo.png", 'http://mywebsite.com/wp-content/uploads/2016/06/logo.png');
-
 ```
 
 The [`saveUrl()`](../blob/master/src/Dropbox/Dropbox.php#L710) method will return a `asyncJobID` (Async Job ID). The `asyncJobID` string is an id that can be used to obtain the status of the asynchronous job using the `checkJobStatus` method.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-save_url
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-save_url
 
 #### Check Job Status
 Check the status of a `saveUrl` job.
@@ -92,7 +101,7 @@ if ($status instanceof FileMetadata) {
 
 The [`checkJobStatus()`](../blob/master/src/Dropbox/Dropbox.php#L739) method will either return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the saved file upon success or the job `status`, which could be either `in_progress` or `failed`.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-save_url-check_job_status
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-save_url-check_job_status
 
 ### Download File
 Download a file.
@@ -116,4 +125,4 @@ $metadata->getName();
 
 The [`download()`](../blob/master/src/Dropbox/Dropbox.php#L1072) method will return the [`File`](../blob/master/src/Dropbox/Models/File.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-download
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-download

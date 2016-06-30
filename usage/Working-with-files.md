@@ -28,7 +28,7 @@ $file->getSize();
 
 The [`getMetadata()`](../blob/master/src/Dropbox/Dropbox.php#L334) method will return an instance of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_metadata
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_metadata
 
 ### List Folder Contents
 Get the contents of a Folder.
@@ -68,7 +68,7 @@ $items->last();
 
 Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `MetadataCollection` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder
 
 ### List Folder Continue
 Paginate through all files and retrieve updates to the folder, using the cursor retrieved from listFolder or listFolderContinue.
@@ -111,7 +111,7 @@ The [`listFolderLatestCursor()`](../blob/master/src/Dropbox/Dropbox.php#L408) me
 
 Using this `cursor` with the [`listFolderContinue()`](../blob/master/src/Dropbox/Dropbox.php#L390) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model, with the files/folders that have been modified since the `cursor` was obtained with `listFolderLatestCursor` method.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-get_latest_cursor
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-get_latest_cursor
 
 ### List Revisions
 Get Revisions of a File
@@ -132,7 +132,7 @@ $revisions->last();
 
 The [`listRevisions()`](../blob/master/src/Dropbox/Dropbox.php#L445) method will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_revisions
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_revisions
 
 ### Search
 Search a folder for files/folders.
@@ -180,7 +180,7 @@ $item->getMetadata();
 
 Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `SearchResults` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, where each item will be an instance of the [`SearchResult`](../blob/master/src/Dropbox/Models/SearchResult.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-search
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-search
 
 ### Create Folder
 Create a folder at the given path
@@ -195,7 +195,7 @@ $folder->getName();
 
 The [`createFolder()`](../blob/master/src/Dropbox/Dropbox.php#L509) method will return an instance of the [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-create_folder
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-create_folder
 
 ### Delete File/Folder
 Delete a file or folder at the given path
@@ -210,7 +210,7 @@ $deletedFolder->getName();
 
 The [`delete()`](../blob/master/src/Dropbox/Dropbox.php#L535) method will return an instance of the [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-delete
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-delete
 
 ### Restore File
 Restore a file to the specific version
@@ -226,7 +226,7 @@ $restoredFile->getName();
 
 The [`restore()`](../blob/master/src/Dropbox/Dropbox.php#L535) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-restore
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-restore
 
 ### Move File/Folder
 Move a file or folder to a different location
@@ -241,7 +241,7 @@ $file->getName();
 
 The [`move()`](../blob/master/src/Dropbox/Dropbox.php#L558) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-move
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-move
 
 ### Copy File/Folder
 Copy a file or folder to a different location
@@ -256,7 +256,7 @@ $file->getName();
 
 The [`copy()`](../blob/master/src/Dropbox/Dropbox.php#L558) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy
 
 ### Get Copy Reference
 Get a copy reference to a file or folder. This reference string can be used to save that file or folder to another user's Dropbox by passing it to `saveCopyReference()`.
@@ -271,7 +271,7 @@ $copyReference->getReference();
 
 The [`getCopyReference()`](../blob/master/src/Dropbox/Dropbox.php#L632) method will return an instance of the [`CopyReference`](../blob/master/src/Dropbox/Models/CopyReference.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-get
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-get
 
 ### Save Copy Reference
 Save a copy reference returned by `getCopyReference` to the user's Dropbox.
@@ -292,7 +292,7 @@ $file->getName();
 
 The [`saveCopyReference()`](../blob/master/src/Dropbox/Dropbox.php#L632) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) and [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) models.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-save
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-save
 
 ### Get Temporary Link
 Get a temporary link to stream contents of a file.
@@ -310,7 +310,7 @@ $temporaryLink->getLink();
 
 The [`getTemporaryLink()`](../blob/master/src/Dropbox/Dropbox.php#L686) method will return an instance of the [`TemporaryLink`](../blob/master/src/Dropbox/Models/TemporaryLink.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_temporary_link
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_temporary_link
 
 ### Get Thumbnail
 Get a thumbnail for an image file.
@@ -337,6 +337,6 @@ $file->getMetadata();
 
 The [`getThumbnail()`](../blob/master/src/Dropbox/Dropbox.php#L686) method will return an instance of the [`Thumbnail`](../blob/master/src/Dropbox/Models/Thumbnail.php) model.
 
-For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_thumbnail
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_thumbnail
 
 ### [Uploading and Downloading Files](Upload-and-Download-Files)
