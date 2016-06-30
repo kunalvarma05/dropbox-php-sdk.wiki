@@ -10,3 +10,8 @@ Mostly, all the requests made to the Dropbox API require an access token. We can
 Once you have instantiated the [`Dropbox`](../blob/master/src/Dropbox/Dropbox.php) service and obtained an access token, all the [file operations](https://www.dropbox.com/developers/documentation/http/documentation#files) can be easily accessed.
 
 [**Working with files**](Working-with-files)
+
+### Uploading and Downloading Files
+Uploading files is a breeze with this SDK.
+
+[**Uploading and Downloading Files**](Upload-and-Download-Files)
