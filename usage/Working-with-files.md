@@ -196,3 +196,18 @@ $folder->getName();
 The [`createFolder()`](../blob/master/src/Dropbox/Dropbox.php#L509) method will return an instance of the [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) model.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-create_folder
+
+### Delete File/Folder
+Delete a file or folder at the given path
+
+**Example**
+```php
+$deletedFolder = $dropbox->delete("/My Folder");
+
+//Name
+$deletedFolder->getName();
+```
+
+The [`delete()`](../blob/master/src/Dropbox/Dropbox.php#L535) method will return an instance of the [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) model.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-delete
