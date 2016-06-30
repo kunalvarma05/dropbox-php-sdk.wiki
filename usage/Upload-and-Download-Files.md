@@ -1,5 +1,54 @@
 Upload and Download Files
 =========================
+### The Dropbox File
+The [DropboxFile](../blob/master/src/Dropbox/DropboxFile.php) class represents a file to be uploaded. Before uploading a file to Dropbox, you need to instantiate a `DropboxFile` class. It's not mandatory, to pass a `DropboxFile` class instance, since you can pass the path to the file instead.
+
+```php
+use Kunnu\Dropbox\DropboxFile;
+
+$dropboxFile = new DropboxFile(__DIR__ . "/Hello-World.txt");
+```
+
+### Auto File Upload
+Upload a File to Dropbox, either in a single request or in chunks, automatically. This is the recommended method to upload a file.
+
+**Example**
+```php
+$file = $dropbox->upload($dropboxFile, "/My-Hello-World.txt", ['autorename' => true]);
+
+//Uploaded File
+$file->getName();
+```
+
+The [`upload()`](../blob/master/src/Dropbox/Dropbox.php#L773) method will return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the uploaded file.
+
+### Simple File Upload
+Upload a File to Dropbox in a single request.
+
+**Example**
+```php
+$file = $dropbox->simpleUpload($dropboxFile, "/My-Hello-World.txt", ['autorename' => true]);
+
+//Uploaded File
+$file->getName();
+```
+
+The [`simpleUpload()`](../blob/master/src/Dropbox/Dropbox.php#L799) method will return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the uploaded file.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-upload
+
+### Chunked File Upload
+Upload a File to Dropbox in chunks.
+
+**Example**
+```php
+$file = $dropbox->uploadChunked($dropboxFile, "/My-Hello-World.txt");
+
+//Uploaded File
+$file->getName();
+```
+
+The [`uploadChunked()`](../blob/master/src/Dropbox/Dropbox.php#L952) method will return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the uploaded file.
 
 ### Upload File by URL
 
