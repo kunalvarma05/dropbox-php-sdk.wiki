@@ -15,3 +15,8 @@ Once you have instantiated the [`Dropbox`](../blob/master/src/Dropbox/Dropbox.ph
 Uploading files is a breeze with this SDK.
 
 [**Uploading and Downloading Files**](Upload-and-Download-Files)
+
+### User Accounts
+Get Account Info, batch account info and account space usage.
+
+[**Working with User Accounts**](Working-with-User-Accounts)
