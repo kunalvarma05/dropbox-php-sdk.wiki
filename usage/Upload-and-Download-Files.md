@@ -126,3 +126,5 @@ $metadata->getName();
 The [`download()`](../blob/master/src/Dropbox/Dropbox.php#L1072) method will return the [`File`](../blob/master/src/Dropbox/Models/File.php) model.
 
 For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-download
+
+[**<< Detailed Usage Guide**](Usage)

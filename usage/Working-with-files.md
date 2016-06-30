@@ -340,3 +340,5 @@ The [`getThumbnail()`](../blob/master/src/Dropbox/Dropbox.php#L686) method will 
 For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_thumbnail
 
 ### [Uploading and Downloading Files](Upload-and-Download-Files)
+
+[**<< Detailed Usage Guide**](Usage)

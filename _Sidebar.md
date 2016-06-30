@@ -7,3 +7,6 @@ Table of Contents
 ## Usage
 - [Detailed Usage Guide](Usage)
 - [Authentication and Authorization](Authentication-and-Authorization)
+- [Working with files](Working-with-files)
+- [Uploading and Downloading Files](Upload-and-Download-Files)
+- [Working with User Accounts](Working-with-User-Accounts)

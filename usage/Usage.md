@@ -16,7 +16,12 @@ Uploading files is a breeze with this SDK.
 
 [**Uploading and Downloading Files**](Upload-and-Download-Files)
 
-### User Accounts
+### Working with User Accounts
 Get Account Info, batch account info and account space usage.
 
 [**Working with User Accounts**](Working-with-User-Accounts)
+
+### Working with Shared links and Shared Folder
+Create and Manage shared links and shared folders. 
+
+(Coming Soon)

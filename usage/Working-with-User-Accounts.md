@@ -111,3 +111,5 @@ The [`getSpaceUsage()`](../blob/master/src/Dropbox/Dropbox.php#L1190) method wil
 ```
 
 For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#users-get_space_usage
+
+[**<< Detailed Usage Guide**](Usage)
