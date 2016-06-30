@@ -93,3 +93,27 @@ if ($status instanceof FileMetadata) {
 The [`checkJobStatus()`](../blob/master/src/Dropbox/Dropbox.php#L739) method will either return the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) of the saved file upon success or the job `status`, which could be either `in_progress` or `failed`.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-save_url-check_job_status
+
+### Download File
+Download a file.
+
+**Example**
+```php
+$file = $dropbox->download("/my-logo.png");
+
+//File Contents
+$contents = $file->getContents();
+
+//Save file contents to disk
+file_put_contents(__DIR__ . "/logo.png", $contents);
+
+//Downloaded File Metadata
+$metadata = $file->getMetadata();
+
+//Name
+$metadata->getName();
+```
+
+The [`download()`](../blob/master/src/Dropbox/Dropbox.php#L1072) method will return the [`File`](../blob/master/src/Dropbox/Models/File.php) model.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-download
