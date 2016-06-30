@@ -7,5 +7,9 @@ An unofficial PHP SDK to work with the [Dropbox API](https://www.dropbox.com/dev
 Head over to the **[Getting Started](https://github.com/kunalvarma05/dropbox-php-sdk/wiki/Getting-Started)** Wiki section to Install and Get started.
 
 
+## API Docs
+[**View API Docs**](https://kunalvarma05.github.io/dropbox-php-sdk/)
+
+
 ## License
 Dropbox PHP Client is licensed under The MIT License (MIT).
