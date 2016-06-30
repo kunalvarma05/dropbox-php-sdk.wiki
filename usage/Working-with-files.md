@@ -211,3 +211,33 @@ $deletedFolder->getName();
 The [`delete()`](../blob/master/src/Dropbox/Dropbox.php#L535) method will return an instance of the [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) model.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-delete
+
+### Move File/Folder
+Move a file or folder to a different location
+
+**Example**
+```php
+$file = $dropbox->move("/Private/Hello-World.txt", "/Public/Hello-World.txt");
+
+//Name
+$file->getName();
+```
+
+The [`move()`](../blob/master/src/Dropbox/Dropbox.php#L558) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-move
+
+### Copy File/Folder
+Copy a file or folder to a different location
+
+**Example**
+```php
+$file = $dropbox->copy("/Private/Hello-World.txt", "/Public/Hello-World.txt");
+
+//Name
+$file->getName();
+```
+
+The [`copy()`](../blob/master/src/Dropbox/Dropbox.php#L558) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy
