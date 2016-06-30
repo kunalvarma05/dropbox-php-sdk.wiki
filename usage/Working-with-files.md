@@ -155,7 +155,7 @@ if ($searchResults->hasMoreItems()) {
 }
 ```
 
-The [`search()`](../blob/master/src/Dropbox/Dropbox.php#L481) method will return an instance of the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model.
+The [`search()`](../blob/master/src/Dropbox/Dropbox.php#L481) method will return an instance of the [`SearchResults`](../blob/master/src/Dropbox/Models/SearchResults.php) model, which extends the [`MetadataCollection`](../blob/master/src/Dropbox/Models/MetadataCollection.php) model.
 
 
 ```php
@@ -168,13 +168,16 @@ $items = $searchResults->getItems();
 //All Items
 $items->all();
 
-//First Item
-$items->first();
+//First Item (Returns an instance of SearchResult)
+$item = $items->first();
 
-//Last Item
-$items->last();
+//Get the type of match, that was found for the result
+$item->getMatchType();
+
+//Get the Metadata of the File or Folder
+$item->getMetadata();
 ```
 
-Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `MetadataCollection` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, which extends the awesome [Collection](https://github.com/tightenco/collect/blob/master/src/Illuminate/Support/Collection.php) class. See it's [Available methods](https://laravel.com/docs/collections#available-methods).
+Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `SearchResults` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, where each item will be an instance of the [`SearchResult`](../blob/master/src/Dropbox/Models/SearchResult.php) model.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-search
