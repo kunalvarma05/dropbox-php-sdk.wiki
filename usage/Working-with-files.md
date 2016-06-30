@@ -212,6 +212,22 @@ The [`delete()`](../blob/master/src/Dropbox/Dropbox.php#L535) method will return
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-delete
 
+### Restore File
+Restore a file to the specific version
+
+**Example**
+```php
+$revision = "rev:a1c10ce0dd78";
+$restoredFile = $dropbox->restore("/Hello-World.txt", $rev);
+
+//Name
+$restoredFile->getName();
+```
+
+The [`restore()`](../blob/master/src/Dropbox/Dropbox.php#L535) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-restore
+
 ### Move File/Folder
 Move a file or folder to a different location
 
