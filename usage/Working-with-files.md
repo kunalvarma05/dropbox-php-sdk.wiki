@@ -311,3 +311,30 @@ $temporaryLink->getLink();
 The [`getTemporaryLink()`](../blob/master/src/Dropbox/Dropbox.php#L686) method will return an instance of the [`TemporaryLink`](../blob/master/src/Dropbox/Models/TemporaryLink.php) model.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_temporary_link
+
+### Get Thumbnail
+Get a thumbnail for an image file.
+
+**Example**
+```php
+//Available sizes: 'thumb', 'small', 'medium', 'large', 'huge'
+$size = 'small'; //Default size
+
+//Available formats: 'jpeg', 'png'
+$format = 'jpeg'; //Default format
+
+$file = $dropbox->getThumbnail('/my-logo.jpg', $size, $format);
+
+//Get File Contents
+$contents = $file->getContents();
+
+//Save File Contents to Disk
+file_put_contents(__DIR__ . "/my-logo.jpg", $contents);
+
+//Get File Metadata
+$file->getMetadata();
+```
+
+The [`getThumbnail()`](../blob/master/src/Dropbox/Dropbox.php#L686) method will return an instance of the [`Thumbnail`](../blob/master/src/Dropbox/Models/Thumbnail.php) model.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_thumbnail
