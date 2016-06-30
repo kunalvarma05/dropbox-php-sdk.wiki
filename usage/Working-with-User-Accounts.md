@@ -80,6 +80,34 @@ $account->getDisplayName();
 
 ```
 
-The [`getAccount()`](../blob/master/src/Dropbox/Dropbox.php#L1154) method will return an instance of the [`AccountList`](../blob/master/src/Dropbox/Models/AccountList.php) model which extends the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model.
+The [`getAccounts()`](../blob/master/src/Dropbox/Dropbox.php#L1173) method will return an instance of the [`AccountList`](../blob/master/src/Dropbox/Models/AccountList.php) model which extends the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model.
 
 For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#users-get_account_batch
+
+### Get Space Usage
+Get Space Usage for the current user's account
+
+**Example**
+```php
+$accountSpace = $dropbox->getSpaceUsage();
+
+//Space Used
+$used = $accountSpace['used'];
+
+//Space Allocated
+$allocated = $accountSpace['allocated'];
+```
+
+The [`getSpaceUsage()`](../blob/master/src/Dropbox/Dropbox.php#L1190) method will return an array with the account's space usage details. Here's a sample response:
+
+```json
+{
+    "used": 314159265,
+    "allocation": {
+        ".tag": "individual",
+        "allocated": 10000000000
+    }
+}
+```
+
+For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#users-get_space_usage
