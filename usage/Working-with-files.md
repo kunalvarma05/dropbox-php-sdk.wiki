@@ -277,3 +277,21 @@ $file->getName();
 The [`saveCopyReference()`](../blob/master/src/Dropbox/Dropbox.php#L632) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) and [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) models.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-save
+
+### Get Temporary Link
+Get a temporary link to stream contents of a file.
+
+**Example**
+```php
+$temporaryLink = $dropbox->getTemporaryLink("/my-logo.png");
+
+//Get File Metadata
+$file = $temporaryLink->getMetadata();
+
+//Get Link
+$temporaryLink->getLink();
+```
+
+The [`getTemporaryLink()`](../blob/master/src/Dropbox/Dropbox.php#L686) method will return an instance of the [`TemporaryLink`](../blob/master/src/Dropbox/Models/TemporaryLink.php) model.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-get_temporary_link
