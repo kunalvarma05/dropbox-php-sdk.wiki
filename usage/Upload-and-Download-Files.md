@@ -1,7 +1,9 @@
 Upload and Download Files
 =========================
 
-### Save URL (Upload File by URL)
+### Upload File by URL
+
+#### Save URL
 Save a specified URL into a file in user's Dropbox.
 
 **Example**
@@ -14,7 +16,7 @@ The [`saveUrl()`](../blob/master/src/Dropbox/Dropbox.php#L710) method will retur
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-save_url
 
-### Check Job Status (Upload File by URL)
+#### Check Job Status
 Check the status of a `saveUrl` job.
 
 **Example**
