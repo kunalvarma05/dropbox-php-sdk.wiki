@@ -241,3 +241,39 @@ $file->getName();
 The [`copy()`](../blob/master/src/Dropbox/Dropbox.php#L558) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php), [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) and [`DeletedMetadata`](../blob/master/src/Dropbox/Models/DeletedMetadata.php) models.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy
+
+### Get Copy Reference
+Get a copy reference to a file or folder. This reference string can be used to save that file or folder to another user's Dropbox by passing it to `saveCopyReference()`.
+
+**Example**
+```php
+$copyReference = $dropbox->getCopyReference("/Hello-World.txt");
+
+//Get Reference
+$copyReference->getReference();
+```
+
+The [`getCopyReference()`](../blob/master/src/Dropbox/Dropbox.php#L632) method will return an instance of the [`CopyReference`](../blob/master/src/Dropbox/Models/CopyReference.php) model.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-get
+
+### Save Copy Reference
+Save a copy reference returned by `getCopyReference` to the user's Dropbox.
+
+**Example**
+```php
+$copyReference = $dropbox->getCopyReference("/Hello-World.txt");
+
+//Get Reference
+$reference = $copyReference->getReference();
+
+//Save Copy Reference
+$file = $dropbox->saveCopyReference("/My-Hello-World.txt", $reference);
+
+//Name
+$file->getName();
+```
+
+The [`saveCopyReference()`](../blob/master/src/Dropbox/Dropbox.php#L632) method will return an instance of either of the [`FileMetadata`](../blob/master/src/Dropbox/Models/FileMetadata.php) and [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) models.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-copy_reference-save
