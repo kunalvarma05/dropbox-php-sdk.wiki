@@ -181,3 +181,18 @@ $item->getMetadata();
 Further calling the [`getItems()`](../blob/master/src/Dropbox/Models/MetadataCollection.php#L116) method of the `SearchResults` model, will return an instance of the [`ModelCollection`](../blob/master/src/Dropbox/Models/ModelCollection.php) model, where each item will be an instance of the [`SearchResult`](../blob/master/src/Dropbox/Models/SearchResult.php) model.
 
 For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-search
+
+### Create Folder
+Create a folder at the given path
+
+**Example**
+```php
+$folder = $dropbox->createFolder("/My Folder");
+
+//Name
+$folder->getName();
+```
+
+The [`createFolder()`](../blob/master/src/Dropbox/Dropbox.php#L509) method will return an instance of the [`FolderMetadata`](../blob/master/src/Dropbox/Models/FolderMetadata.php) model.
+
+For available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-create_folder
