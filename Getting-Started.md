@@ -4,7 +4,7 @@ To start working with the Dropbox API, you'll need an App. You can create a new 
 
 System Requirements
 ===================
-- PHP 5.4 or greater
+- PHP 5.5.0 or greater
 - [Composer](https://getcomposer.org)
 - The [mbstring](http://php.net/manual/en/book.mbstring.php) extension
 
