@@ -4,9 +4,13 @@ Here's how the authentication & authorization flow works:
 
 1. Using the [DropboxAuthHelper](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php) to generate a login/authorization URL with the [`getAuthUrl()`](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php#L116) method.
 
-2. The URL with take the user to an app authorization screen and the upon approval, will redirect them back to a pre-specified URL (Callback URL/Page).
+2. The URL with take the user to an app authorization screen for access approval. Once the user has approved/granted access to your app:
 
-3. On the Callback Page, we can obtain the user access token through the [`getAccessToken()`](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php#L191) method.
+    **a.** If a `redirect_uri` was passed as a parameter to the [`getAuthUrl()`](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php#L116) method, you will be redirect back to the pre-specified URL (`redirect_uri`) with the `authorization code`.
+
+    **b.** If a `redirect_uri` wasn't provided, the `authorization code` will be presented directly to the user.
+
+3. We can obtain the user access token through the [`getAccessToken()`](../blob/master/src/Dropbox/Authentication/DropboxAuthHelper.php#L191) method, by passing the `authorization code` obtained in the previous step (and a `CSRF state` token, if a `redirect_uri` was specified).
 
 #### Example
 > File: header.php
@@ -67,6 +71,21 @@ if (isset($_GET['code']) && isset($_GET['state'])) {
 
     echo $accessToken->getToken();
 }
+?>
+```
+
+**If a `redirect_uri` wasn't provdided when calling `getAuthUrl()` (Authentication Flow step 2a [above]):**
+
+```php
+<?php
+require_once 'header.php'
+
+$code = 'code-presented-directly-to-the-user';
+
+//Fetch the AccessToken
+$accessToken = $authHelper->getAccessToken($code);
+
+echo $accessToken->getToken();
 ?>
 ```
 
