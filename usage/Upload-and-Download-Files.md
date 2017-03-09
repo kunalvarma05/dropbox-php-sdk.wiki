@@ -123,6 +123,22 @@ $metadata = $file->getMetadata();
 $metadata->getName();
 ```
 
+### Downloading directly to file
+
+This method is recommended, especially when downloading large files. (Thanks [@xgin](https://github.com/xgin)!)
+
+**Example**
+```php
+// Download and the save the file at the given path
+$file = $dropbox->download("/my-large-file.mp4", '/path-to-save-file-to.mp4');
+
+//Downloaded File Metadata
+$metadata = $file->getMetadata();
+
+//Name
+$metadata->getName();
+```
+
 The [`download()`](../blob/master/src/Dropbox/Dropbox.php#L1072) method will return the [`File`](../blob/master/src/Dropbox/Models/File.php) model.
 
 For details & available options see: https://www.dropbox.com/developers/documentation/http/documentation#files-download
