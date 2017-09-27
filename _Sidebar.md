@@ -1,6 +1,6 @@
 Table of Contents
 =================
-- [Getting Started](Getting Started)
+- [Getting Started](Getting-Started)
 - [Configuration](Configuration)
 - [Advanced Configuration](Advanced-Configuration)
 
