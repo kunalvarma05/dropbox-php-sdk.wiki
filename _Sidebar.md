@@ -10,6 +10,7 @@ Table of Contents
 - [Working with files](Working-with-files)
 - [Uploading and Downloading Files](Upload-and-Download-Files)
 - [Working with User Accounts](Working-with-User-Accounts)
+- [**Working with Shared links and Folders**](Working-with-Shared-Links-Folders)
 
 ## API Docs
 [**View API Docs**](https://kunalvarma05.github.io/dropbox-php-sdk/)
