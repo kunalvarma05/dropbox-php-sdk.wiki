@@ -12,7 +12,7 @@ For example, you can create a Shared Link like this:
 * @see https://github.com/kunalvarma05/dropbox-php-sdk/wiki/Configuration
 */
 $dropbox = new Dropbox($app);
-$pathToFile = "/public/photos/193112912";
+$pathToFile = "/hello-world.txt";
 
 $response = $dropbox->postToAPI("/sharing/create_shared_link_with_settings", [
     "path" => $pathToFile
