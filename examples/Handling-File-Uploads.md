@@ -35,6 +35,7 @@ if (isset($_FILES["file"])) {
     $file = $_FILES['file'];
 
     // File Path
+    $fileName = $file['name'];
     $filePath = $file['tmp_name'];
 
     try {
