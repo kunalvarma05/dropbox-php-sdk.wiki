@@ -3,11 +3,46 @@ Upload and Download Files
 ### The Dropbox File
 The [DropboxFile](../blob/master/src/Dropbox/DropboxFile.php) class represents a file to be uploaded. Before uploading a file to Dropbox, you need to instantiate a `DropboxFile` class. It's not mandatory, to pass a `DropboxFile` class instance, since you can pass the path to the file instead.
 
+#### Create DropboxFile by File Path
+A `DropboxFile` instance can be created by passing the path to the local file as the first parameter and **optionally** passing the access mode (Read or Write) as the second parameter to the constructor. The `createByPath()` static method can also be used for the same.
+
 ```php
 use Kunnu\Dropbox\DropboxFile;
 
-$dropboxFile = new DropboxFile(__DIR__ . "/Hello-World.txt");
+$pathToLocalFile = __DIR__ . "/Hello-World.txt";
+
+$dropboxFile = new DropboxFile($pathToLocalFile);
+
+// OR
+
+$mode = DropboxFile::MODE_READ;
+$dropboxFile = new DropboxFile($pathToLocalFile, $mode);
+
+// OR
+// Note: The `$mode` parameter is mandatory for this method.
+$dropboxFile = DropboxFile::createByPath($pathToLocalFile, $mode);
 ```
+
+#### Create DropboxFile by File Stream
+A `DropboxFile` instance can also be created by using a file stream.
+
+```php
+use Kunnu\Dropbox\DropboxFile;
+
+$pathToLocalFile = __DIR__ . "/Hello-World.txt";
+
+// Automatically create stream through file path
+$dropboxFile = DropboxFile::createByStream("/Hello-World.txt", $pathToLocalFile);
+
+// OR
+
+// Create stream through file stream
+$fileStream = fopen($pathToLocalFile, DropboxFile::MODE_READ);
+$dropboxFile = DropboxFile::createByStream("/Hello-World.txt", $fileStream);
+```
+
+**Kudos to [**@jnstr**](https://github.com/jnstr) for the [`createByPath()` and `createByStream()` methods](https://github.com/kunalvarma05/dropbox-php-sdk/pull/46).**
+
 
 ### Auto File Upload
 Upload a File to Dropbox, either in a single request or in chunks, automatically. This is the recommended method to upload a file.
@@ -125,7 +160,8 @@ $metadata->getName();
 
 ### Downloading directly to file
 
-This method is recommended, especially when downloading large files. (Thanks [@xgin](https://github.com/xgin)!)
+This method is recommended, especially when downloading large files.
+(**Kudos to [@xgin](https://github.com/xgin) for [the contribution](https://github.com/kunalvarma05/dropbox-php-sdk/pull/33)**)
 
 **Example**
 ```php
