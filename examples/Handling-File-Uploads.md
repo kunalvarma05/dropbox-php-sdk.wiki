@@ -34,8 +34,7 @@ if (isset($_FILES["file"])) {
     // File to Upload
     $file = $_FILES['file'];
 
-    // File details
-    $fileName = $file['name'];
+    // File Path
     $filePath = $file['tmp_name'];
 
     try {
