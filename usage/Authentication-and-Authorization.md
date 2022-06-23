@@ -96,4 +96,36 @@ To revoke an access token, simply call the [`revokeAccessToken()`](../blob/maste
 ```php
 $authHelper->revokeAccessToken();
 ```
+
+## Short-lived Access Token and Refresh Token
+
+Dropbox no longer supports creation of long-lived tokens since September 30th, 2021. Long-lived access tokens created before this date will still work. Dropbox now uses short-lived access tokens which can be refreshed using 'refresh tokens'.
+
+Thanks to this **[PR](https://github.com/kunalvarma05/dropbox-php-sdk/pull/196)**, the SDK now supports short-lived access token and refresh token flow.
+
+To use 'refresh tokens' in your app, set `token_access_type` to `offline` when generating an authentication URL:
+
+```php
+// Callback URL
+$callbackUrl = "https://{my-website}/login-callback.php";
+
+// Additional user provided parameters to pass in the request
+$params = [];
+
+// Url State - Additional User provided state data
+$urlState = null ;
+
+// Token Access Type
+$tokenAccessType = "offline";
+
+// Fetch the Authorization/Login URL
+$authUrl = $authHelper->getAuthUrl($callbackUrl, $params, $urlState, $tokenAccessType);
+```
+
+If the current [AccessToken](../blob/master/src/Dropbox/Models/AccessToken.php) expires, we can get a new [AccessToken](../blob/master/src/Dropbox/Models/AccessToken.php) (refreshed access token) using code below:
+
+```php
+$accessToken = $authHelper->getRefreshedAccessToken($accessToken);
+```
+
 [**<< Detailed Usage Guide**](Usage)
