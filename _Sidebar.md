@@ -7,6 +7,7 @@ Table of Contents
 ## Usage
 - [Detailed Usage Guide](Usage)
 - [Authentication and Authorization](Authentication-and-Authorization)
+    - [Short-lived Access Tokens through Refresh Token](Authentication-and-Authorization#short-lived-access-token-and-refresh-token)
 - [Working with files](Working-with-files)
 - [Uploading and Downloading Files](Upload-and-Download-Files)
 - [Working with User Accounts](Working-with-User-Accounts)
